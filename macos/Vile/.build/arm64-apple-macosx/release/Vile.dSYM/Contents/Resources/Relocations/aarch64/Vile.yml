@@ -1,0 +1,39 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile'
+relocations:
+  - { offset: 0xF3581, size: 0x8, addend: 0x0, symName: _Vile_main, symObjAddr: 0x0, symBinAddr: 0x100002164, symSize: 0x74 }
+  - { offset: 0xF35B5, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateCMa', symObjAddr: 0x74, symBinAddr: 0x1000021D8, symSize: 0x20 }
+  - { offset: 0xF37E6, size: 0x8, addend: 0x0, symName: '_$s4Vile13OverlayWindowCfETo', symObjAddr: 0x484, symBinAddr: 0x1000025BC, symSize: 0x48 }
+  - { offset: 0xF3815, size: 0x8, addend: 0x0, symName: '_$s4Vile13OverlayWindowCMa', symObjAddr: 0x4CC, symBinAddr: 0x100002604, symSize: 0x20 }
+  - { offset: 0xF3829, size: 0x8, addend: 0x0, symName: '_$sSo7NSEventCIegg_ABIeyBy_TR', symObjAddr: 0xC8C, symBinAddr: 0x100002DC4, symSize: 0x4C }
+  - { offset: 0xF3A67, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateCfETo', symObjAddr: 0x1FB0, symBinAddr: 0x1000040E8, symSize: 0x48 }
+  - { offset: 0xF3A96, size: 0x8, addend: 0x0, symName: '_$sypSgWOh', symObjAddr: 0x1FF8, symBinAddr: 0x100004130, symSize: 0x48 }
+  - { offset: 0xF3AAA, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameV2, symObjAddr: 0x2040, symBinAddr: 0x100004178, symSize: 0x50 }
+  - { offset: 0xF3ABE, size: 0x8, addend: 0x0, symName: '_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlF4Vile13OverlayWindowC_Ttg5', symObjAddr: 0x2090, symBinAddr: 0x1000041C8, symSize: 0x60 }
+  - { offset: 0xF3AE1, size: 0x8, addend: 0x0, symName: '_$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfC4Vile13OverlayWindowC_Tt1g5', symObjAddr: 0x20F0, symBinAddr: 0x100004228, symSize: 0x80 }
+  - { offset: 0xF3B43, size: 0x8, addend: 0x0, symName: '_$sSa034_makeUniqueAndReserveCapacityIfNotB0yyF4Vile13OverlayWindowC_Tg5', symObjAddr: 0x2170, symBinAddr: 0x1000042A8, symSize: 0x70 }
+  - { offset: 0xF3C0A, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtF4Vile13OverlayWindowC_Tg5', symObjAddr: 0x21E0, symBinAddr: 0x100004318, symSize: 0x128 }
+  - { offset: 0xF3D4D, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV13_copyContents8subRange12initializingSpyxGSnySiG_AFtF4Vile13OverlayWindowC_Tg5', symObjAddr: 0x2308, symBinAddr: 0x100004440, symSize: 0xF0 }
+  - { offset: 0xF3E38, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV19_getElementSlowPathyyXlSiF4Vile13OverlayWindowC_Tg5', symObjAddr: 0x23F8, symBinAddr: 0x100004530, symSize: 0x1A0 }
+  - { offset: 0xF3EB9, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC20startMouseMonitoring33_E75712715C9FFA41BEE201F893150E65LLyyFySo7NSEventCcfU_TA', symObjAddr: 0x27B8, symBinAddr: 0x1000048F0, symSize: 0x26C }
+  - { offset: 0xF4163, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x2A24, symBinAddr: 0x100004B5C, symSize: 0x14 }
+  - { offset: 0xF4177, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x2A38, symBinAddr: 0x100004B70, symSize: 0x8 }
+  - { offset: 0xF418B, size: 0x8, addend: 0x0, symName: '_$sypSgWOd', symObjAddr: 0x2A40, symBinAddr: 0x100004B78, symSize: 0x50 }
+  - { offset: 0xF466F, size: 0x8, addend: 0x0, symName: '_$s4Vile13OverlayWindowC13setupBlurView33_E75712715C9FFA41BEE201F893150E65LLyyF', symObjAddr: 0x94, symBinAddr: 0x1000021F8, symSize: 0x124 }
+  - { offset: 0xF48D9, size: 0x8, addend: 0x0, symName: '_$s4Vile13OverlayWindowC12setupMasking33_E75712715C9FFA41BEE201F893150E65LLyyF', symObjAddr: 0x1B8, symBinAddr: 0x10000231C, symSize: 0x294 }
+  - { offset: 0xF4B54, size: 0x8, addend: 0x0, symName: '_$s4Vile13OverlayWindowC11contentRect9styleMask7backing5deferACSo6CGRectV_So013NSWindowStyleG0VSo18NSBackingStoreTypeVSbtcfcTo', symObjAddr: 0x44C, symBinAddr: 0x100004BD4, symSize: 0x2C }
+  - { offset: 0xF4C08, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC29applicationDidFinishLaunchingyy10Foundation12NotificationVF', symObjAddr: 0x4EC, symBinAddr: 0x100002624, symSize: 0x168 }
+  - { offset: 0xF4C77, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC29applicationDidFinishLaunchingyy10Foundation12NotificationVFTo', symObjAddr: 0x654, symBinAddr: 0x10000278C, symSize: 0xA0 }
+  - { offset: 0xF4D30, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC15setupStatusItem33_E75712715C9FFA41BEE201F893150E65LLyyF', symObjAddr: 0x6F4, symBinAddr: 0x10000282C, symSize: 0x598 }
+  - { offset: 0xF4FC4, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC14screensChangedyyFTo', symObjAddr: 0xCD8, symBinAddr: 0x100002E10, symSize: 0x40 }
+  - { offset: 0xF4FF3, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC14screensChangedyyFTo', symObjAddr: 0xCD8, symBinAddr: 0x100002E10, symSize: 0x40 }
+  - { offset: 0xF5319, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC13createShields33_E75712715C9FFA41BEE201F893150E65LLyyF', symObjAddr: 0xD18, symBinAddr: 0x100002E50, symSize: 0x6CC }
+  - { offset: 0xF5A7E, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC12toggleShieldyySo10NSMenuItemCF', symObjAddr: 0x13E4, symBinAddr: 0x10000351C, symSize: 0x148 }
+  - { offset: 0xF5C70, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC12toggleShieldyySo10NSMenuItemCFTo', symObjAddr: 0x152C, symBinAddr: 0x100003664, symSize: 0x50 }
+  - { offset: 0xF5C98, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC11toggleSneakyySo10NSMenuItemCF', symObjAddr: 0x157C, symBinAddr: 0x1000036B4, symSize: 0x36C }
+  - { offset: 0xF615A, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC11toggleSneakyySo10NSMenuItemCFTo', symObjAddr: 0x18E8, symBinAddr: 0x100003A20, symSize: 0x50 }
+  - { offset: 0xF61A0, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC9setRadiusyySo10NSMenuItemCF', symObjAddr: 0x1938, symBinAddr: 0x100003A70, symSize: 0x54C }
+  - { offset: 0xF679E, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateC9setRadiusyySo10NSMenuItemCFTo', symObjAddr: 0x1E84, symBinAddr: 0x100003FBC, symSize: 0x50 }
+  - { offset: 0xF67C6, size: 0x8, addend: 0x0, symName: '_$s4Vile11AppDelegateCACycfcTo', symObjAddr: 0x1ED4, symBinAddr: 0x10000400C, symSize: 0xA0 }
+...

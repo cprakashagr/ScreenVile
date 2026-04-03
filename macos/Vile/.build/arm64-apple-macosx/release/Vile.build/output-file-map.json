@@ -1,0 +1,13 @@
+{
+  "": {
+    "dependencies": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/Vile.d",
+    "object": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/Vile.o",
+    "swift-dependencies": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/primary.swiftdeps"
+  },
+  "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/Sources/Vile/main.swift": {
+    "object": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/main.swift.o",
+    "swiftmodule": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/main.swiftdeps",
+    "diagnostics": "/Users/cprakashagr/Workspace/Experiments/PrivacyBrowser/macos/Vile/.build/arm64-apple-macosx/release/Vile.build/main.dia"
+  }
+}

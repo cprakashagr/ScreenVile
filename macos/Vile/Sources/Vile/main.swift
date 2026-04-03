@@ -1,13 +1,13 @@
 import Cocoa
 import AppKit
+import QuartzCore
 
 class OverlayWindow: NSWindow {
     private var blurView: NSVisualEffectView!
-    private var maskLayer: CAShapeLayer!
+    private var maskContainerLayer: CALayer!
+    private var holeLayer: CAShapeLayer!
     private var sneakRadius: CGFloat = 150
     private var isSneakEnabled: Bool = true
-    private var lastMousePoint: NSPoint?
-    private var isCurrentlyHovered: Bool = false
 
     init(screen: NSScreen) {
         super.init(
@@ -18,6 +18,7 @@ class OverlayWindow: NSWindow {
         )
 
         self.isReleasedWhenClosed = false
+        // Level ensures it stays above windows but allows Menu Bar to show
         self.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) - 1)
         self.backgroundColor = .clear
         self.isOpaque = false
@@ -26,8 +27,7 @@ class OverlayWindow: NSWindow {
         self.hasShadow = false
 
         setupBlurView()
-        setupMaskLayer()
-        showFullBlur()
+        setupMasking()
     }
 
     private func setupBlurView() {
@@ -40,84 +40,64 @@ class OverlayWindow: NSWindow {
         self.contentView?.addSubview(blurView)
     }
 
-    private func setupMaskLayer() {
-        maskLayer = CAShapeLayer()
-        maskLayer.fillRule = .evenOdd
-        // Disable actions for the mask layer to prevent expensive implicit animations
-        maskLayer.actions = ["path": NSNull()] 
-        blurView.layer?.mask = maskLayer
-    }
-
-    private func showFullBlur() {
+    private func setupMasking() {
+        // 1. Create a container layer to act as the mask
+        maskContainerLayer = CALayer()
+        maskContainerLayer.frame = blurView.bounds
+        maskContainerLayer.backgroundColor = NSColor.black.cgColor // Full opaque = full blur
+        
+        // 2. Create the "Hole" layer
+        holeLayer = CAShapeLayer()
         let path = CGMutablePath()
-        path.addRect(NSRect(origin: .zero, size: self.frame.size))
-        maskLayer.path = path
+        path.addEllipse(in: CGRect(x: -sneakRadius, y: -sneakRadius, width: sneakRadius * 2, height: sneakRadius * 2))
+        holeLayer.path = path
+        holeLayer.fillColor = NSColor.black.cgColor
+        
+        // 3. Use "destOut" (Destination Out) to subtract the hole from the container's alpha
+        // In a mask, this creates a transparent hole in an opaque layer.
+        holeLayer.compositingFilter = "destOut"
+        
+        maskContainerLayer.addSublayer(holeLayer)
+        blurView.layer?.mask = maskContainerLayer
     }
 
     func updateMask(globalMouseLocation: NSPoint) {
-        let bounds = NSRect(origin: .zero, size: self.frame.size)
-        
-        guard isSneakEnabled else {
-            if isCurrentlyHovered {
-                isCurrentlyHovered = false
-                showFullBlur()
-            }
-            return
-        }
-
-        // Convert global mouse coordinates to local window coordinates
         let localPoint = NSPoint(
             x: globalMouseLocation.x - self.frame.origin.x,
             y: globalMouseLocation.y - self.frame.origin.y
         )
 
-        let isInside = bounds.contains(localPoint)
+        let isInside = self.contentView!.bounds.contains(localPoint)
 
-        if !isInside {
-            if isCurrentlyHovered {
-                // Mouse just left this screen
-                isCurrentlyHovered = false
-                lastMousePoint = nil
-                showFullBlur()
-            }
-            return
-        }
-
-        // Optimization: Only update if mouse has moved significantly (at least 1 pixel)
-        if let last = lastMousePoint, abs(last.x - localPoint.x) < 1 && abs(last.y - localPoint.y) < 1 {
-            return
-        }
-
-        isCurrentlyHovered = true
-        lastMousePoint = localPoint
-
-        // Use CATransaction to disable animations for maximum performance
+        // Ultra-fast layer position update
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        
-        let path = CGMutablePath()
-        path.addRect(bounds)
-        
-        let circleRect = CGRect(
-            x: localPoint.x - sneakRadius,
-            y: localPoint.y - sneakRadius,
-            width: sneakRadius * 2,
-            height: sneakRadius * 2
-        )
-        path.addEllipse(in: circleRect)
-        maskLayer.path = path
-        
+        if isInside && isSneakEnabled {
+            holeLayer.isHidden = false
+            holeLayer.position = localPoint
+        } else {
+            holeLayer.isHidden = true
+        }
         CATransaction.commit()
     }
 
     func setSneakEnabled(_ enabled: Bool) {
         isSneakEnabled = enabled
-        if !enabled { showFullBlur() }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        holeLayer.isHidden = !enabled
+        CATransaction.commit()
     }
 
     func setRadius(_ radius: CGFloat) {
         sneakRadius = radius
-        lastMousePoint = nil // Force refresh on next move
+        let path = CGMutablePath()
+        path.addEllipse(in: CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2))
+        
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        holeLayer.path = path
+        CATransaction.commit()
     }
 }
 
@@ -128,7 +108,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var mouseMonitor: Any?
     private var isSneakModeOn: Bool = true
     private var currentRadius: CGFloat = 150
-    private var isProcessing = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusItem()
@@ -161,7 +140,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         for (name, size) in sizes {
             let item = NSMenuItem(title: name, action: #selector(setRadius(_:)), keyEquivalent: "")
             item.representedObject = CGFloat(size)
-            if size == 150 || size == 200 { item.state = .on }
+            if size == 200 { item.state = .on }
             radiusMenu.addItem(item)
         }
         
@@ -176,21 +155,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func startMouseMonitoring() {
+        // High-frequency global mouse monitoring
         mouseMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved]) { [weak self] _ in
             self?.updateAllMasks()
         }
     }
 
     private func updateAllMasks() {
-        guard isEnabled && !isProcessing else { return }
-        
-        isProcessing = true
+        guard isEnabled else { return }
         let mouseLocation = NSEvent.mouseLocation
-        
         for window in overlayWindows {
             window.updateMask(globalMouseLocation: mouseLocation)
         }
-        isProcessing = false
     }
 
     @objc func screensChanged() {
