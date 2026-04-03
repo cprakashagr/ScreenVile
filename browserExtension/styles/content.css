@@ -1,0 +1,6 @@
+/* Ensure text replacement doesn't shift layout */
+/* Using a monospaced font for the obfuscated characters makes the flip animation smoother */
+.pb-obfuscated {
+  font-family: monospace !important;
+  letter-spacing: 0.1em;
+}

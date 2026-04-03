@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Vile",
+  "version": "1.0.0",
+  "description": "Vile: Professional-grade privacy protection. Instantly obfuscate your screen content to shield sensitive information from prying eyes and shoulder surfers.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Vile Privacy Settings"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/content.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
